@@ -4,12 +4,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import io
 import os
-from .pdf_generator import excel_to_pdf
+from api.pdf_generator import excel_to_pdf
 
 app = FastAPI()
 
-# Mount the static directory to serve frontend files
-app.mount("/public", StaticFiles(directory="public"), name="public")
+# Mount the static directory to serve frontend files locally
+# Under Vercel, this is ignored as vercel.json overrides /public
 
 @app.get("/", response_class=HTMLResponse)
 async def read_root():
@@ -39,6 +39,5 @@ async def convert_excel_to_pdf(
     except Exception as e:
         return Response(content=str(e), status_code=500)
 
-# Create public directory if it doesn't exist to prevent app crash on startup
-if not os.path.exists("public"):
-    os.makedirs("public")
+# Static files mount handles local development.
+app.mount("/public", StaticFiles(directory="public"), name="public")
