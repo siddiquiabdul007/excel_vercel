@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel to PDF Converter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/public/style.css?v=2">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <h1>Excel to PDF <span class="highlight">Converter</span></h1>
+            <p>Upload your Crypto Calculations Excel file to generate a beautifully formatted PDF. Secure & lightning fast.</p>
+        </header>
+        
+        <main class="glass-card">
+            <form id="convert-form">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="author">Author Name</label>
+                        <input type="text" id="author" name="author" value="Frank Varnuska" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="year">Year</label>
+                        <input type="text" id="year" name="year" value="2025" required>
+                    </div>
+                </div>
+
+                <div class="upload-area" id="drop-zone">
+                    <input type="file" id="file" name="file" accept=".xlsx, .xls" required hidden>
+                    <div class="upload-content">
+                        <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                        <p class="upload-text">Drag & drop your Excel file here or <span class="browse-text">browse</span></p>
+                        <p class="file-name" id="file-name-display"></p>
+                    </div>
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn-primary">
+                    <span class="btn-text">Generate PDF</span>
+                    <span class="loader" style="display: none;"></span>
+                </button>
+            </form>
+            <div id="status-message" class="status-message hidden"></div>
+        </main>
+    </div>
+    
+    <script src="/public/script.js?v=2"></script>
+</body>
+</html>
